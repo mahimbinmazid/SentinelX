@@ -1,0 +1,20 @@
+# Vim temporary files
+*.swp
+*.swo
+.*.swp
+
+# Runtime logs
+logs/
+*.log
+
+# Runtime database
+config/blocked_ips.db
+
+# Temporary files
+*.tmp
+*~
+
+# Secrets
+.env
+.env.*
+!.env.example
