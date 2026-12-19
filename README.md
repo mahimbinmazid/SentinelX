@@ -1,8 +1,8 @@
-# 🛡️ SentinelX – Linux Threat Detection System
+#  SentinelX – Linux Threat Detection System
 
 **SentinelX** is a modular, command-line **Linux Intrusion Detection and Active Defense Toolkit** built entirely with Bash scripting. Developed as a group project for **CSE 210: Operating Systems Lab**, it automates the process of monitoring SSH authentication logs, identifying brute-force attacks, filtering trusted IPs, automatically blocking malicious hosts via firewall rules, and generating timestamped security alerts.
 
-## 📋 Table of Contents
+##  Table of Contents
 
 * [Problem Statement](#-problem-statement)
 
@@ -22,25 +22,25 @@
 
 * [Troubleshooting & Limitations](#-troubleshooting--limitations)
 
-## 🎯 Problem Statement
+##  Problem Statement
 
 Linux servers exposed to networks face continuous automated SSH brute-force login attempts. Manually inspecting thousands of lines inside `/var/log/auth.log` to identify attackers and updating firewall rules in real time is slow and error-prone. **SentinelX** solves this problem by providing an automated, menu-driven security utility that parses failed login attempts, distinguishes real threats from human typos using configurable thresholds and whitelists, and neutralizes attackers immediately.
 
-## ✨ Key Features
+##  Key Features
 
-* **🔍 SSH Brute-Force & Failed Login Analysis:** Parses authentication logs using `grep`, `awk`, `sed`, `sort`, and `uniq` to extract attacking IP addresses, failed attempt counts, and targeted usernames.
+*  **SSH Brute-Force & Failed Login Analysis:** Parses authentication logs using `grep`, `awk`, `sed`, `sort`, and `uniq` to extract attacking IP addresses, failed attempt counts, and targeted usernames.
 
-*  **Threshold-Based Threat Detection:** Flags IP addresses exceeding the configurable `MAX_ATTEMPTS` threshold while validating proper IPv4 formats via Regular Expressions.
+* **Threshold-Based Threat Detection:** Flags IP addresses exceeding the configurable `MAX_ATTEMPTS` threshold while validating proper IPv4 formats via Regular Expressions.
 
-*  **Whitelist Protection:** Prevents accidental lockout of system administrators or trusted local networks by cross-checking against `config/whitelist.txt`.
+* **Whitelist Protection:** Prevents accidental lockout of system administrators or trusted local networks by cross-checking against `config/whitelist.txt`.
 
-*  **Automated Firewall Blocking & Unblocking:** Automatically drops malicious traffic using `iptables` (or logs actions safely in `SIMULATION_MODE` for lab environments without root privileges) and allows manual unblocking.
+* **Automated Firewall Blocking & Unblocking:** Automatically drops malicious traffic using `iptables` (or logs actions safely in `SIMULATION_MODE` for lab environments without root privileges) and allows manual unblocking.
 
 * **Real-Time Security Alerts & Audit Trail:** Generates color-coded terminal warnings and records every block/unblock event with timestamps in `logs/security_alerts.log`.
 
-*  **Built-in Attack Simulator:** Includes a safe log-injection testing module to simulate SSH brute-force attacks during live lab demonstrations.
+* **Built-in Attack Simulator:** Includes a safe log-injection testing module to simulate SSH brute-force attacks during live lab demonstrations.
 
-## 📂 Project Directory Structure
+##  Project Directory Structure
 
 ```
 SentinelX/
@@ -60,7 +60,7 @@ SentinelX/
 
 ```
 
-## ⚙️ Prerequisites & Setup
+##  Prerequisites & Setup
 
 ### System Requirements
 
@@ -108,7 +108,7 @@ Start the interactive CLI dashboard from the project root directory:
 > 
 > ```
 
-## 🔧 Configuration Guide
+##  Configuration Guide
 
 You can customize SentinelX behavior by editing `config/settings.conf`:
 
@@ -121,7 +121,7 @@ You can customize SentinelX behavior by editing `config/settings.conf`:
 | `MAX_ATTEMPTS` | `5` | Number of failed login attempts required to classify an IP as a threat. | 
 | `SIMULATION_MODE` | `"true"` | When `"true"`, simulates firewall drops safely without altering host `iptables`. | 
 
-## 🧪 Usage & Testing Walkthrough
+##  Usage & Testing Walkthrough
 
 Once `./sentinelx.sh` is running, you will see an 8-option interactive menu:
 
@@ -143,9 +143,16 @@ Once `./sentinelx.sh` is running, you will see an 8-option interactive menu:
 
 8. **Exit SentinelX:** Safely exits the application.
 
-## 
+##  Team Members & Individual Contributions
 
-## ⚠️ Troubleshooting & Limitations
+| \# | Name | Student ID | Role & Assigned Module | Key Contributions | 
+| ----- | ----- | ----- | ----- | ----- | 
+| 1 | \[ Mahim Bin Mazid \] | \[20255103023\] | **Team Leader** – Core Architecture & CLI (`sentinelx.sh`) | Main menu-driven dashboard, configuration loader (`settings.conf`), input validation, and module integration. | 
+| 2 | \[Md. Abdullah Al Mamun Talukder \] | \[20255103018\] | **Log Analysis Specialist** (`modules/log_analyzer.sh`) | SSH `auth.log` parsing using `grep`/`awk`/`sed`, failed login counting, targeted user extraction, and attack simulator. | 
+| 3 | \[ Azizul Hakim Shufall \] | \[20255103018\] | **Threat Intelligence & Detection** (`modules/threat_detector.sh`) | IPv4 regex validation, threshold comparison logic, `whitelist.txt` filtering, and suspicious IP classification. | 
+| 4 | \[ Udoy Kumar Ghosh \] | \[20255103010\] | **Active Defense & Alerting** (`modules/firewall_alert.sh`) | Automated `iptables` blocking/unblocking, simulation database (`blocked_ips.db`), and timestamped security alerts. | 
+
+##  Troubleshooting & Limitations
 
 * **Using Live System Logs (`/var/log/auth.log`):** Modern systemd-based Linux distributions (e.g., Ubuntu 22.04+/24.04) may store SSH logs in `systemd-journald` rather than `/var/log/auth.log` unless `rsyslog` is installed. To test against live journal logs, export them first using:
 
@@ -155,5 +162,4 @@ Once `./sentinelx.sh` is running, you will see an 8-option interactive menu:
   ```
 
 * **IPv4 Support:** The current regex validator focuses on IPv4 addresses; IPv6 support can be added in future iterations.
-
 
