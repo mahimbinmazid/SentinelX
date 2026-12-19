@@ -4,23 +4,23 @@
 
 ##  Table of Contents
 
-* [Problem Statement](#-problem-statement)
+* [Problem Statement](#problem-statement)
 
-* [Key Features](#-key-features)
+* [Key Features](#key-features)
 
-* [Project Directory Structure](#-project-directory-structure)
+* [Project Directory Structure](#project-directory-structure)
 
-* [Prerequisites & Setup](#-prerequisites--setup)
+* [Prerequisites & Setup](#prerequisites--setup)
 
-* [How to Run](#-how-to-run)
+* [How to Run](#how-to-run)
 
-* [Configuration Guide](#-configuration-guide)
+* [Configuration Guide](#configuration-guide)
 
-* [Usage & Testing Walkthrough](#-usage--testing-walkthrough)
+* [Usage & Testing Walkthrough](#usage--testing-walkthrough)
 
-* [Team Members & Individual Contributions](#-team-members--individual-contributions)
+* [Team Members & Individual Contributions](#team-members--individual-contributions)
 
-* [Troubleshooting & Limitations](#-troubleshooting--limitations)
+* [Troubleshooting & Limitations](#troubleshooting--limitations)
 
 ##  Problem Statement
 
